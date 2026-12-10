@@ -27,6 +27,11 @@ services:
         value: lax
       - key: MONGO_TRANSACTIONS
         value: 'true'
+      # Proxy hops in front of the app. Per-IP limits (public booking, login, register) key on the
+      # client IP Express derives from this. After deploy, sign in as admin and open
+      # /api/admin/client-ip: `ip` must be your own public IP. If it is a proxy address, raise this.
+      - key: TRUST_PROXY
+        value: '1'
       - key: GEOCODER_EMAIL
         sync: false
       # Verification panel login (https://<app>/login → /admin/verifications)
