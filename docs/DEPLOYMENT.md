@@ -95,4 +95,8 @@ The retention purge runs inside the existing sweeper (hourly); there is no separ
       anywhere with the production `MONGO_URI`), or set `HOSPITAL_AUTO_VERIFY=true` for a demo
 - [ ] `REGISTRATION_ENABLED=false` closes sign-up if you need to
 - [ ] `/book` opens without logging in, and a booking with no on-duty ambulance shows "No ambulance available" + **Try again**
-- [ ] `TRUST_PROXY` is right (per-IP booking limit uses the client IP); the app is served over HTTPS (GPS needs it)
+- [ ] `TRUST_PROXY` is right (per-IP booking limit uses the client IP): signed in as admin, open
+      `/api/admin/client-ip` and check `ip` is your own public IP (compare with any "what is my IP" site).
+      If it shows a proxy/CDN address instead, raise `TRUST_PROXY` by one and re-check; never use
+      a value higher than needed, or clients can spoof their IP through `X-Forwarded-For`
+- [ ] The app is served over HTTPS (GPS needs it)
